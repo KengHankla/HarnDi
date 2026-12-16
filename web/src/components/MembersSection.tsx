@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from "react";
 import { OWNER_ID, memberNameError, newTmpId, removeMember, rowKey, type Draft, type Member } from "../lib/draft";
 import { Section } from "./Section";
+import { ui } from "./ui";
 import type { EditFn } from "./types";
 
 interface Props {
@@ -37,9 +38,9 @@ export function MembersSection({ draft, edit }: Props) {
 
   return (
     <Section id="sec-members" step={3} title="คนร่วมบิล">
-      <p className="hint">เจ้าของบิลเป็นคนจ่ายร้านคนเดียว เพื่อนไม่ต้องสมัครสมาชิก ใส่แค่ชื่อ</p>
+      <p className={ui.hint}>เจ้าของบิลเป็นคนจ่ายร้านคนเดียว เพื่อนไม่ต้องสมัครสมาชิก ใส่แค่ชื่อ</p>
 
-      <ul className="member-list">
+      <ul className={ui.list}>
         {draft.members.map((member) => (
           <MemberRow
             key={rowKey(member.id)}
@@ -56,12 +57,13 @@ export function MembersSection({ draft, edit }: Props) {
         ))}
       </ul>
 
-      <div className="field">
-        <label htmlFor={`${uid}-new`}>ชื่อเพื่อนที่จะเพิ่ม</label>
-        <div className="input-row">
+      <div className={ui.field}>
+        <label className={ui.fieldLabel} htmlFor={`${uid}-new`}>ชื่อเพื่อนที่จะเพิ่ม</label>
+        <div className={ui.inputRow}>
           <input
             id={`${uid}-new`}
             type="text"
+            className="min-w-0 flex-auto"
             maxLength={40}
             value={newName}
             placeholder="เช่น เอ"
@@ -75,11 +77,11 @@ export function MembersSection({ draft, edit }: Props) {
               if (e.key === "Enter") addFriend();
             }}
           />
-          <button type="button" className="secondary" onClick={addFriend}>
+          <button type="button" className={ui.btn.secondary} onClick={addFriend}>
             เพิ่มเพื่อน
           </button>
         </div>
-        {addError ? <p id={`${uid}-new-error`} className="error" role="alert">{addError}</p> : null}
+        {addError ? <p id={`${uid}-new-error`} className={ui.error} role="alert">{addError}</p> : null}
       </div>
     </Section>
   );
@@ -105,9 +107,11 @@ function MemberRow({ member, members, onRename, onRemove }: RowProps) {
   }, [member.name]);
 
   return (
-    <li className="member-row">
-      <div className="field">
-        <label htmlFor={`${uid}-name`}>{isOwner ? "เจ้าของ · จ่ายร้านคนเดียว" : "ชื่อเพื่อน"}</label>
+    <li className="flex items-end gap-2">
+      <div className="my-1.5 grid min-w-0 flex-auto gap-1">
+        <label className={ui.fieldLabel} htmlFor={`${uid}-name`}>
+          {isOwner ? "เจ้าของ · จ่ายร้านคนเดียว" : "ชื่อเพื่อน"}
+        </label>
         <input
           id={`${uid}-name`}
           type="text"
@@ -128,10 +132,10 @@ function MemberRow({ member, members, onRename, onRemove }: RowProps) {
             if (clean !== member.name) onRename(clean);
           }}
         />
-        {error ? <p id={`${uid}-error`} className="error" role="alert">{error}</p> : null}
+        {error ? <p id={`${uid}-error`} className={ui.error} role="alert">{error}</p> : null}
       </div>
       {isOwner ? null : (
-        <button type="button" className="danger" onClick={onRemove} aria-label={`ลบ ${member.name}`}>
+        <button type="button" className={ui.btn.danger} onClick={onRemove} aria-label={`ลบ ${member.name}`}>
           ลบ
         </button>
       )}

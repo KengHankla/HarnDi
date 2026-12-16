@@ -2,6 +2,7 @@ import { useId, useState } from "react";
 import { checkReceiptFile } from "../lib/receipt";
 import type { Draft } from "../lib/draft";
 import { Section } from "./Section";
+import { ui } from "./ui";
 
 interface Props {
   draft: Draft;
@@ -29,8 +30,8 @@ export function BillInfoSection({ draft, onChange }: Props) {
 
   return (
     <Section id="sec-info" step={1} title="ข้อมูลบิล">
-      <div className="field">
-        <label htmlFor={`${uid}-title`}>ชื่อบิล</label>
+      <div className={ui.field}>
+        <label className={ui.fieldLabel} htmlFor={`${uid}-title`}>ชื่อบิล</label>
         <input
           id={`${uid}-title`}
           type="text"
@@ -41,8 +42,8 @@ export function BillInfoSection({ draft, onChange }: Props) {
         />
       </div>
 
-      <div className="field">
-        <label htmlFor={`${uid}-shop`}>ชื่อร้าน</label>
+      <div className={ui.field}>
+        <label className={ui.fieldLabel} htmlFor={`${uid}-shop`}>ชื่อร้าน</label>
         <input
           id={`${uid}-shop`}
           type="text"
@@ -53,8 +54,8 @@ export function BillInfoSection({ draft, onChange }: Props) {
         />
       </div>
 
-      <div className="field">
-        <label htmlFor={`${uid}-date`}>วันที่</label>
+      <div className={ui.field}>
+        <label className={ui.fieldLabel} htmlFor={`${uid}-date`}>วันที่</label>
         <input
           id={`${uid}-date`}
           type="date"
@@ -63,8 +64,8 @@ export function BillInfoSection({ draft, onChange }: Props) {
         />
       </div>
 
-      <div className="field">
-        <label htmlFor={`${uid}-note`}>รายละเอียด</label>
+      <div className={ui.field}>
+        <label className={ui.fieldLabel} htmlFor={`${uid}-note`}>รายละเอียด</label>
         <textarea
           id={`${uid}-note`}
           rows={2}
@@ -75,9 +76,9 @@ export function BillInfoSection({ draft, onChange }: Props) {
         />
       </div>
 
-      <div className="field">
-        <label htmlFor={`${uid}-photo`}>รูปใบเสร็จ (ไม่บังคับ)</label>
-        <p id={`${uid}-photo-hint`} className="hint">
+      <div className={ui.field}>
+        <label className={ui.fieldLabel} htmlFor={`${uid}-photo`}>รูปใบเสร็จ (ไม่บังคับ)</label>
+        <p id={`${uid}-photo-hint`} className={ui.hint}>
           รับ JPEG หรือ PNG ไม่เกิน 5 MB รูปนี้เก็บเพื่อเทียบรายการเท่านั้น ยังไม่ส่งให้ AI อ่านในรอบนี้
         </p>
         <input
@@ -91,14 +92,18 @@ export function BillInfoSection({ draft, onChange }: Props) {
             e.target.value = "";
           }}
         />
-        {checking ? <p className="hint">กำลังตรวจรูป…</p> : null}
-        {photoError ? <p className="error" role="alert">{photoError}</p> : null}
+        {checking ? <p className={ui.hint}>กำลังตรวจรูป…</p> : null}
+        {photoError ? <p className={ui.error} role="alert">{photoError}</p> : null}
         {draft.receipt ? (
-          <div className="receipt-preview">
-            <img src={draft.receipt} alt="รูปใบเสร็จที่แนบไว้" />
+          <div className="mt-1.5 grid gap-2">
+            <img
+              className="max-h-80 max-w-full rounded-[10px] border border-line bg-white object-contain"
+              src={draft.receipt}
+              alt="รูปใบเสร็จที่แนบไว้"
+            />
             <button
               type="button"
-              className="secondary"
+              className={ui.btn.secondary}
               onClick={() => onChange((d) => ({ ...d, receipt: null }))}
             >
               เอารูปออก
