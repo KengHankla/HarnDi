@@ -3,6 +3,7 @@ import type { Allocation, Charge, Charges, Draft, Unit } from "../lib/draft";
 import { formatBahtInput, formatPercentInput, parseBaht, parsePercent } from "../lib/money";
 import { NumberField } from "./NumberField";
 import { Section } from "./Section";
+import { ui } from "./ui";
 import type { EditFn } from "./types";
 
 interface Props {
@@ -33,7 +34,7 @@ export function ChargesSection({ draft, edit }: Props) {
 
   return (
     <Section id="sec-charges" step={5} title="ค่าบริการ VAT ส่วนลดและทิป">
-      <p className="hint">
+      <p className={ui.hint}>
         ทุกช่องเริ่มไม่ติ๊ก เพื่อไม่บวกซ้ำโดยไม่ตั้งใจ ถ้าใบเสร็จมีรายการไหนให้ติ๊กและกรอกตามใบ
         ถ้าร้านคิดเป็นเปอร์เซ็นต์ของคนละฐาน ให้กรอกเป็นจำนวนบาทตามใบแทน
       </p>
@@ -42,21 +43,22 @@ export function ChargesSection({ draft, edit }: Props) {
         const charge = draft.charges[row.key];
         const rowId = `${uid}-${row.key}`;
         return (
-          <fieldset key={row.key} className="charge-box">
-            <legend>{row.title}</legend>
-            <p className="hint">{row.note}</p>
-            <label className="check">
+          <fieldset key={row.key} className={`${ui.fieldset} bg-[#fbfcfe]`}>
+            <legend className={ui.legend}>{row.title}</legend>
+            <p className={ui.hint}>{row.note}</p>
+            <label className={ui.check}>
               <input
                 type="checkbox"
+                className={ui.checkInput}
                 checked={charge.enabled}
                 onChange={(e) => update(row.key, { enabled: e.target.checked })}
               />
               ติ๊กเพื่อคิด{row.title}
             </label>
 
-            <div className="row-2">
-              <div className="field">
-                <label htmlFor={`${rowId}-unit`}>หน่วย</label>
+            <div className={ui.row2}>
+              <div className={ui.field}>
+                <label className={ui.fieldLabel} htmlFor={`${rowId}-unit`}>หน่วย</label>
                 <select
                   id={`${rowId}-unit`}
                   value={charge.unit}
@@ -97,8 +99,8 @@ interface AllocationProps {
 
 function AllocationSelect({ id, value, onChange }: AllocationProps) {
   return (
-    <div className="field">
-      <label htmlFor={id}>กระจายให้แต่ละคนแบบ</label>
+    <div className={ui.field}>
+      <label className={ui.fieldLabel} htmlFor={id}>กระจายให้แต่ละคนแบบ</label>
       <select id={id} value={value} onChange={(e) => onChange(e.target.value as Allocation)}>
         <option value="proportional">ตามสัดส่วนค่าอาหารของแต่ละคน</option>
         <option value="equal">หารเท่ากันทุกคน</option>

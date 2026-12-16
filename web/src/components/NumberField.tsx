@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { ParsedMoney } from "../lib/money";
+import { ui } from "./ui";
 
 // ช่องตัวเลขที่รับข้อความระหว่างพิมพ์ ส่งค่าขึ้นไปเฉพาะเมื่อถูกต้อง
 // ข้อความผิดจะแสดงคำอธิบายใต้ช่อง และยังไม่ส่งค่าเดิมไปแก้บิล
@@ -48,14 +49,15 @@ export function NumberField({
     .join(" ") || undefined;
 
   return (
-    <div className="field">
-      <label htmlFor={id}>{label}</label>
-      <div className="input-row">
+    <div className={ui.field}>
+      <label className={ui.fieldLabel} htmlFor={id}>{label}</label>
+      <div className={ui.inputRow}>
         <input
           id={id}
           type="text"
           inputMode={inputMode}
           autoComplete="off"
+          className="min-w-0 flex-auto"
           value={text}
           disabled={disabled}
           aria-invalid={error !== null}
@@ -72,10 +74,10 @@ export function NumberField({
             if (parsed.value !== value) onChange(parsed.value);
           }}
         />
-        {suffix ? <span className="suffix">{suffix}</span> : null}
+        {suffix ? <span className={ui.suffix}>{suffix}</span> : null}
       </div>
-      {hint ? <p id={`${id}-hint`} className="hint">{hint}</p> : null}
-      {error ? <p id={`${id}-error`} className="error" role="alert">{error}</p> : null}
+      {hint ? <p id={`${id}-hint`} className={ui.hint}>{hint}</p> : null}
+      {error ? <p id={`${id}-error`} className={ui.error} role="alert">{error}</p> : null}
     </div>
   );
 }

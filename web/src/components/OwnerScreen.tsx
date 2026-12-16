@@ -8,6 +8,7 @@ import { MembersSection } from "./MembersSection";
 import { SaveStatus } from "./SaveStatus";
 import { SplitSection } from "./SplitSection";
 import { SummarySection } from "./SummarySection";
+import { ui } from "./ui";
 
 interface Props {
   id: string;
@@ -59,14 +60,14 @@ export function OwnerScreen({ id, ownerKey, onExit }: Props) {
   }
 
   if (bill.phase === "loading") {
-    return <div className="page"><p className="empty">กำลังเปิดบิล…</p></div>;
+    return <div className={ui.page}><p className={ui.empty}>กำลังเปิดบิล…</p></div>;
   }
   if (bill.phase === "error" || !bill.draft) {
     return (
-      <div className="page">
-        <h1>เปิดบิลไม่ได้</h1>
-        <p className="error" role="alert">{bill.loadError ?? "ไม่พบข้อมูลบิล"}</p>
-        <button type="button" className="secondary wide" onClick={onExit}>กลับหน้าแรก</button>
+      <div className={ui.page}>
+        <h1 className={ui.h1}>เปิดบิลไม่ได้</h1>
+        <p className={ui.error} role="alert">{bill.loadError ?? "ไม่พบข้อมูลบิล"}</p>
+        <button type="button" className={`${ui.btn.secondary} ${ui.wide}`} onClick={onExit}>กลับหน้าแรก</button>
       </div>
     );
   }
@@ -84,52 +85,57 @@ export function OwnerScreen({ id, ownerKey, onExit }: Props) {
   }
 
   return (
-    <div className="page">
-      <header className="topbar">
+    <div className={ui.page}>
+      <header className="sticky top-0 z-5 flex items-start justify-between gap-2 bg-page pt-2.5 pb-2">
         <div>
-          <h1>{draft.title.trim() || "บิลใหม่"}</h1>
-          <p className="hint">ฉบับร่าง · เจ้าของจัดการบิลนี้</p>
+          <h1 className="m-0 text-[1.4rem] font-bold [overflow-wrap:anywhere]">{draft.title.trim() || "บิลใหม่"}</h1>
+          <p className={ui.hint}>ฉบับร่าง · เจ้าของจัดการบิลนี้</p>
         </div>
         <SaveStatus state={bill.saveState} onRetry={bill.retrySave} />
       </header>
 
-      {leaving ? <p className="status" role="status">กำลังบันทึกก่อนกลับหน้าแรก…</p> : null}
+      {leaving ? <p className={ui.status} role="status">กำลังบันทึกก่อนกลับหน้าแรก…</p> : null}
       {leaveBlocked ? (
-        <div className="banner warn" role="alert">
+        <div className={`${ui.banner} ${ui.bannerWarn}`} role="alert">
           <p>กลับหน้าแรกยังไม่ได้ ข้อมูลยังไม่ได้บันทึก ข้อมูลที่กรอกยังอยู่บนหน้านี้ ลองบันทึกอีกครั้งก่อน</p>
         </div>
       ) : null}
 
       {bill.saveState === "conflict" ? (
-        <div className="banner warn" role="alert">
+        <div className={`${ui.banner} ${ui.bannerWarn}`} role="alert">
           <p>{bill.saveError}</p>
-          <button type="button" className="secondary" onClick={bill.reloadLatest}>
+          <button type="button" className={ui.btn.secondary} onClick={bill.reloadLatest}>
             โหลดฉบับล่าสุด
           </button>
         </div>
       ) : null}
       {bill.saveState === "failed" && bill.saveError ? (
-        <div className="banner warn" role="alert">
+        <div className={`${ui.banner} ${ui.bannerWarn}`} role="alert">
           <p>{bill.saveError} ข้อมูลที่กรอกยังอยู่บนหน้านี้</p>
         </div>
       ) : null}
 
-      <div className="owner-link">
+      <div className="my-2.5 grid gap-2 rounded-xl bg-warn-bg px-3 py-2.5 text-[0.95rem] text-warn-ink">
         <p>
           <strong>เก็บลิงก์เจ้าของไว้ให้ดี</strong> ลิงก์นี้คือกุญแจจัดการบิล ห้ามส่งให้เพื่อน
           ถ้าหายจะกู้คืนไม่ได้ (ไม่มีบัญชี)
         </p>
-        <button type="button" className="secondary" onClick={() => void copyLink()}>
+        <button type="button" className={ui.btn.secondary} onClick={() => void copyLink()}>
           {copied ? "คัดลอกแล้ว" : "คัดลอกลิงก์เจ้าของ"}
         </button>
       </div>
 
-      <nav className="jump-nav" aria-label="ไปยังหัวข้อ">
+      <nav className="flex gap-1.5 overflow-x-auto pt-1 pb-2" aria-label="ไปยังหัวข้อ">
         {NAV.map((n) => (
-          <a key={n.id} href={`#${n.id}`} onClick={(e) => {
-            e.preventDefault();
-            document.getElementById(n.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-          }}>
+          <a
+            key={n.id}
+            href={`#${n.id}`}
+            className="inline-flex min-h-11 flex-none items-center rounded-full bg-chip px-3 py-2 text-[0.9rem] text-ink no-underline"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById(n.id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+          >
             {n.label}
           </a>
         ))}
@@ -147,8 +153,8 @@ export function OwnerScreen({ id, ownerKey, onExit }: Props) {
       <ChargesSection draft={draft} edit={edit} />
       <SummarySection draft={draft} preview={bill.preview} previewError={bill.previewError} />
 
-      <footer className="footer">
-        <button type="button" className="link-button" onClick={leave}>กลับหน้าแรก</button>
+      <footer className="mt-4 flex flex-wrap items-center justify-between gap-2">
+        <button type="button" className={ui.btn.link} onClick={leave}>กลับหน้าแรก</button>
       </footer>
     </div>
   );

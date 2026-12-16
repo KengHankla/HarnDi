@@ -62,7 +62,7 @@ describe("สรุปยอด (ข้อ 5)", () => {
       shares: [share("owner", 10000), share("m_1", 10000), share("m_2", 10000)],
     });
     const { container } = render(<SummarySection draft={draftWithThree()} preview={preview} previewError={null} />);
-    expect(container.querySelector(".share-list")).toBeNull();
+    expect(container.querySelector("[data-share-list]")).toBeNull();
     expect(screen.getByText(/ยังไม่แสดงยอดรายคน/)).toBeTruthy();
     expect(screen.queryByText("เอ")).toBeNull();
   });
@@ -121,8 +121,8 @@ describe("สรุปยอด (ข้อ 5)", () => {
 
     expect(screen.getByText("ได้เกิน 0.02 บาท")).toBeTruthy();
     expect(screen.getByText(/เจ้าของได้เกิน 0\.02 บาทจากการปัด/)).toBeTruthy();
-    expect(container.querySelector(".share.bad")).toBeNull();
-    expect(container.querySelector(".error")).toBeNull();
+    expect(container.querySelector("[data-negative]")).toBeNull();
+    expect(container.querySelector("[data-error]")).toBeNull();
     expect(screen.queryByRole("alert")).toBeNull();
     expect(screen.getByText("รวมทุกคนเท่ากับ 300.00 บาท ตรงทุกสตางค์")).toBeTruthy();
     expect(container.textContent).not.toContain("ติดลบ");

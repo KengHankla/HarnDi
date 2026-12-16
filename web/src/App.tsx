@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Home } from "./components/Home";
 import { OwnerScreen } from "./components/OwnerScreen";
 import { keyForBill, parseRoute, type OwnerCredential } from "./lib/owner";
+import { ui } from "./components/ui";
 
 function goHome() {
   window.location.hash = "#/";
@@ -36,10 +37,10 @@ export function App() {
 
   if (route.kind === "invalid") {
     return (
-      <div className="page">
-        <h1>ลิงก์ไม่ถูกต้อง</h1>
-        <p className="error" role="alert">ลิงก์นี้เปิดไม่ได้ ตรวจว่าคัดลอกครบทั้งลิงก์</p>
-        <button type="button" className="secondary wide" onClick={goHome}>กลับหน้าแรก</button>
+      <div className={ui.page}>
+        <h1 className={ui.h1}>ลิงก์ไม่ถูกต้อง</h1>
+        <p className={ui.error} role="alert">ลิงก์นี้เปิดไม่ได้ ตรวจว่าคัดลอกครบทั้งลิงก์</p>
+        <button type="button" className={`${ui.btn.secondary} ${ui.wide}`} onClick={goHome}>กลับหน้าแรก</button>
       </div>
     );
   }
@@ -48,12 +49,12 @@ export function App() {
   const ownerKey = route.key ?? carriedKey ?? keyForBill(route.id);
   if (!ownerKey) {
     return (
-      <div className="page">
-        <h1>ไม่พบกุญแจของบิลนี้บนเครื่องนี้</h1>
-        <p className="error" role="alert">
+      <div className={ui.page}>
+        <h1 className={ui.h1}>ไม่พบกุญแจของบิลนี้บนเครื่องนี้</h1>
+        <p className={ui.error} role="alert">
           เปิดลิงก์เจ้าของเต็มที่คุณเก็บไว้ เพื่อจัดการบิลจากเครื่องนี้
         </p>
-        <button type="button" className="secondary wide" onClick={goHome}>กลับหน้าแรก</button>
+        <button type="button" className={`${ui.btn.secondary} ${ui.wide}`} onClick={goHome}>กลับหน้าแรก</button>
       </div>
     );
   }
